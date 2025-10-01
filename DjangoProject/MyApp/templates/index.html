@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Главная страница!</h1>
+    <form method="post" action="{% url 'index' %}">
+        {% csrf_token %}
+        <h3>Создать замок</h3>
+            {{ lock_form.as_p }}
+
+        <h3>Создать ключ</h3>
+            {{ key_form.as_p }}
+
+        <h3>Выберите дату</h3>
+            {{ date_form.as_p }}
+    
+
+    <button type="submit">Отправить</button>
+    </form>
+
+      <table>
+        <thead><th>Название</th><th>Цвет</th><th>Дата регистрации:</th><th>Изменить|Удалить</th></thead>
+        {% for key in keys %}
+        <tr>
+            <td>{{ key.lock.name }}</td>
+            <td>{{ key.color }}</td>
+            <td>{{ key.data }}</td>
+            
+            <td>
+                <a href="edit/{{key.lock.id}}">Изменить</a> | <a href="delete/{{key.lock.id}}">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</html>

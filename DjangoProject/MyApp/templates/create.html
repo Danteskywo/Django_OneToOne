@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Регестрация:</h1>
+    <form method = "POST">
+        {% csrf_token %}
+        <p>
+            <label>Введите имя:</label><br>
+            <input type= "text" name="name"/>
+        </p>
+        <p>
+            <label>Выберете пользователя</label><br>
+            <div>
+                {% for user in users %}
+                <input type="checkbox" name="user" value="{{user.id}}"/>{{user.name}}</br>
+
+                {% endfor %}
+            </div>
+            <input type="submit" value="Сохранить">
+        </p>
+
+</body>
+</html>
